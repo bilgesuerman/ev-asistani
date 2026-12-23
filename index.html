@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ev Asistanı">
+<title>Ev Asistanı – Fotoğrafla Sor</title>
+<meta name="theme-color" content="#0f1115">
+<meta name="description" content="Fotoğraftan çamaşır, mikrodalga ve saklama önerisi veren yapay zekâ destekli web uygulaması.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">🏠</div>
+    <div>
+      <h1 data-i18n="appName">Ev Asistanı</h1>
+      <div class="sub" data-i18n="sub">Fotoğrafı at, ne yapacağını söyleyeyim</div>
+    </div>
+    <div class="lang" id="lang">
+      <button data-l="tr">TR</button>
+      <button data-l="en">EN</button>
+    </div>
+  </header>
+
+  <div class="card">
+    <div class="label" data-i18n="ask">Ne soruyorsun?</div>
+    <div class="chips" id="modes">
+      <div class="chip on" data-m="otomatik" data-i18n="mAuto">✨ Otomatik</div>
+      <div class="chip" data-m="camasir" data-i18n="mLaundry">🧺 Çamaşır</div>
+      <div class="chip" data-m="mikrodalga" data-i18n="mMicro">🍲 Mikrodalga</div>
+      <div class="chip" data-m="saklama" data-i18n="mStore">🧊 Nereye koyayım?</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label" data-i18n="photos">Fotoğraf (en fazla 4)</div>
+    <div class="btns">
+      <label class="btn"><span data-i18n="cam">📷 Çek</span>
+        <input type="file" accept="image/*" capture="environment" id="cam">
+      </label>
+      <label class="btn"><span data-i18n="gal">🖼️ Galeri</span>
+        <input type="file" accept="image/*" multiple id="gal">
+      </label>
+    </div>
+    <div class="thumbs" id="thumbs"></div>
+    <div style="margin-top:12px">
+      <textarea id="note" rows="2"></textarea>
+    </div>
+    <div class="hint" data-i18n="hint">İpucu: Çamaşırda etiket görünürse daha isabetli söylerim.</div>
+  </div>
+
+  <button class="btn primary" id="go" disabled data-i18n="go">🔍 Analiz et</button>
+  <div class="status" id="status"><div class="spin"></div><span id="statusTxt"></span></div>
+  <div style="height:14px"></div>
+  <div class="err" id="err"></div>
+
+  <div id="result" class="card"></div>
+
+  <div class="card" id="histCard" style="display:none">
+    <div class="label" data-i18n="hist">Son sorduklarım</div>
+    <div class="hist" id="hist"></div>
+  </div>
+
+  <div class="card" id="keyCard" style="display:none">
+    <div class="label" data-i18n="keyTitle">🔑 API anahtarı</div>
+    <input type="password" id="keyInput" class="keyinput" autocomplete="off" placeholder="sk-ant-...">
+    <div class="btns" style="margin-top:10px">
+      <button class="btn" id="keySave" data-i18n="keySave">Kaydet</button>
+      <button class="btn" id="keyClear" data-i18n="keyClear">Sil</button>
+    </div>
+    <div class="hint" id="keyState"></div>
+    <div class="hint" data-i18n="keyHint"></div>
+  </div>
+
+  <div class="foot" data-i18n="foot"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

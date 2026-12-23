@@ -1,0 +1,11 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editör
+.vscode/
+.idea/
+
+# Gizli bilgiler — API anahtarını ASLA commit'leme
+.env
+*.key
